@@ -101,7 +101,7 @@ module XCTask
       when BuildFormatter::XCPRETTY
         command_string = build_command_string('xcodebuild') + ' | xcpretty -c'
         if @actions.include? BuildAction::TEST
-          command_string += " --report junit --output build/reports/#{@sdk}.xml"
+          command_string += " --report junit --output build/reports/#{@sdk}.xml -test-iterations 10 -retry-tests-on-failure"
         end
         command_string += ' ; exit ${PIPESTATUS[0]}'
       when BuildFormatter::XCTOOL
