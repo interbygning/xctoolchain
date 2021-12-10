@@ -101,7 +101,7 @@ module XCTask
       when BuildFormatter::XCPRETTY
         command_string = build_command_string('xcodebuild') + ' | xcpretty -c'
         if @actions.include? BuildAction::TEST
-          command_string += " --report junit --output build/reports/#{@sdk}.xml -test-iterations 10 -retry-tests-on-failure"
+          command_string += " --report junit --output build/reports/#{@sdk}.xml"
         end
         command_string += ' ; exit ${PIPESTATUS[0]}'
       when BuildFormatter::XCTOOL
@@ -120,6 +120,7 @@ module XCTask
       opts << "-scheme #{@scheme}" if @scheme
       opts << "-sdk #{@sdk}" if @sdk
       opts << "-configuration #{@configuration}" if @configuration
+      opts << "-test-iterations 10 -retry-tests-on-failure" if @actions.include? BuildAction::TEST
       @destinations.each do |d|
         opts << "-destination #{d}"
       end
